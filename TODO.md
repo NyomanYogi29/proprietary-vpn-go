@@ -7,10 +7,10 @@
 - [X] Write unit tests for config parsing and validation
 
 2. Wire Protocol & Framing
-- [ ] Define VPN packet type constants
-- [ ] Create packet header struct (`Type`, `PeerID`, `Counter`)
-- [ ] Implement BigEndian header encode and decode functions
-- [ ] Write unit tests for packet serialization
+- [X] Define VPN packet type constants
+- [X] Create packet header struct (`Type`, `PeerID`, `Counter`)
+- [X] Implement BigEndian header encode and decode functions
+- [X] Write unit tests for packet serialization
 
 3. ChaCha20-Poly1305 Encryption (AEAD)
 - [ ] Wrap cipher initialization from a 32-byte key
