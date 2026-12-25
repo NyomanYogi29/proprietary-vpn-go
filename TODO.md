@@ -37,27 +37,32 @@
 - [x] Connect UDP reader goroutine to decrypted TUN
 - [x] Implement graceful shutdown using `context` and signals
 - [x] Write unit tests for encrypted UDP loopback flow
-- [ ] Verify connectivity with `ping` through the tunnel
+- [x] Verify connectivity with `ping` through the tunnel
 
 7. Multi-Client & Peer Routing Table
-- [ ] Define `Peer` struct with virtual IP and endpoint
-- [ ] Implement thread-safe routing table using `sync.RWMutex`
-- [ ] Update peer UDP endpoints automatically during roaming
-- [ ] Write unit tests run with `-race` flag
+- [x] Define `Peer` struct with virtual IP and endpoint
+- [x] Implement thread-safe routing table using `sync.RWMutex`
+- [x] Update peer UDP endpoints automatically during roaming
+- [x] Write unit tests run with `-race` flag
 
 8. Keepalive & Dead Peer Detection
-- [ ] Send encrypted keepalive packets using `time.Ticker`
-- [ ] Track last seen timestamp for each active peer
-- [ ] Remove stale peer sessions after timeout expires
-- [ ] Write unit tests for keepalive and timeout cleanup
+- [x] Send encrypted keepalive packets using `time.Ticker`
+- [x] Track last seen timestamp for each active peer
+- [x] Remove stale peer sessions after timeout expires
+- [x] Write unit tests for keepalive and timeout cleanup
 
 9. Handshake & Key Rotation (X25519)
-- [ ] Implement X25519 ECDH key exchange per session
-- [ ] Derive session keys using HKDF-SHA256
-- [ ] Add periodic key rotation for forward secrecy
-- [ ] Write unit tests for client-server handshake flow
+- [x] Implement X25519 ECDH key exchange per session
+- [x] Derive session keys using HKDF-SHA256
+- [x] Add periodic key rotation for forward secrecy
+- [x] Write unit tests for client-server handshake flow
 
 10. Final Verification & Documentation
-- [ ] Verify UDP packets are encrypted using `tcpdump`
-- [ ] Test large data transfers and client reconnection
-- [ ] Document build, configuration, and usage instructions
+- [x] Verify UDP packets are encrypted using `tcpdump`
+- [x] Test large data transfers and client reconnection
+- [x] Document build, configuration, and usage instructions
+
+11. Upcoming (Production Hardening)
+- [ ] Wire X25519 handshake, `SessionManager`, and `PeerTable` into `tunnel.go` for seamless multi-client and reconnect
+- [ ] Add full-tunnel routing (default route via `tun0`) and kill switch (`nftables`/`iptables`)
+- [ ] Add DNS leak protection and split tunneling
