@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/NyomanYogi29/proprietary-vpn-go/internal/config"
+	"github.com/NyomanYogi29/proprietary-vpn-go/internal/transport"
 	"github.com/spf13/cobra"
 )
 
@@ -18,9 +19,14 @@ func newClientCmd() *cobra.Command {
 				return fmt.Errorf("invalid client config: %w", err)
 			}
 
-			fmt.Printf("client config OK: endpoint=%s tun=%s cidr=%s mtu=%d\n",
+			conn, err := transport.DialUDP(cfg.Endpoint)
+			if err != nil {
+				return err
+			}
+
+			fmt.Printf("client starting: endpoint=%s tun=%s cidr=%s mtu=%d\n",
 				cfg.Endpoint, cfg.TunName, cfg.CIDR, cfg.MTU)
-			return nil
+			return runTunnel(cmd.Context(), cfg, conn, 1, "")
 		},
 	}
 

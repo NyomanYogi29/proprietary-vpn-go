@@ -32,11 +32,11 @@
 - [x] Write unit tests for netcfg builders and pool
 
 6. UDP Transport & MVP Loop (1-to-1)
-- [ ] Create UDP sockets for client and server
-- [ ] Connect TUN reader goroutine to encrypted UDP
-- [ ] Connect UDP reader goroutine to decrypted TUN
-- [ ] Implement graceful shutdown using `context` and signals
-- [ ] Write unit tests for encrypted UDP loopback flow
+- [x] Create UDP sockets for client and server
+- [x] Connect TUN reader goroutine to encrypted UDP
+- [x] Connect UDP reader goroutine to decrypted TUN
+- [x] Implement graceful shutdown using `context` and signals
+- [x] Write unit tests for encrypted UDP loopback flow
 - [ ] Verify connectivity with `ping` through the tunnel
 
 7. Multi-Client & Peer Routing Table
