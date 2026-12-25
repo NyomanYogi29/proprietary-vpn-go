@@ -1,4 +1,4 @@
-package cmd
+package cli
 
 import (
 	"fmt"
@@ -7,16 +7,22 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var rootCmd = &cobra.Command{
-	Use:   "myvpn",
-	Short: "myvpn is a proprietary vpn",
-	Long:  "myvpn is a proprietary vpn created by me in order to learn how to create a cli using golang",
-	Run:   func(cmd *cobra.Command, args []string) {},
+func newRootCmd() *cobra.Command {
+	rootCmd := &cobra.Command{
+		Use:   "myvpn",
+		Short: "myvpn is a proprietary vpn built in Go",
+		Long:  "A lightweight TUN/UDP VPN using ChaCha20-Poly1305 encryption.",
+	}
+
+	rootCmd.AddCommand(newServerCmd())
+	rootCmd.AddCommand(newClientCmd())
+
+	return rootCmd
 }
 
 func Execute() {
-	if err := rootCmd.Execute(); err != nil {
-		fmt.Fprintf(os.Stderr, "An error occured executing commands '%s'\n", err)
+	if err := newRootCmd().Execute(); err != nil {
+		fmt.Fprintf(os.Stderr, "error: %v\n", err)
 		os.Exit(1)
 	}
 }

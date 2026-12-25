@@ -2,9 +2,9 @@
 
 1. Project Setup & Configuration
 - [X] Organize Go project directories (`cmd/`, `internal/`)
-- [ ] Build CLI config parser for server and client
-- [ ] Validate subnet, port, and MTU parameters
-- [ ] Write unit tests for config parsing and validation
+- [X] Build CLI config parser for server and client
+- [X] Validate subnet, port, and MTU parameters
+- [X] Write unit tests for config parsing and validation
 
 2. Wire Protocol & Framing
 - [ ] Define VPN packet type constants
