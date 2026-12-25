@@ -13,23 +13,23 @@
 - [X] Write unit tests for packet serialization
 
 3. ChaCha20-Poly1305 Encryption (AEAD)
-- [ ] Wrap cipher initialization from a 32-byte key
-- [ ] Generate unique nonces from 64-bit packet counters
-- [ ] Implement encrypt and decrypt with header AAD
-- [ ] Write unit tests for roundtrip and tampered tags
+- [x] Wrap cipher initialization from a 32-byte key
+- [x] Generate unique nonces from 64-bit packet counters
+- [x] Implement encrypt and decrypt with header AAD
+- [x] Write unit tests for roundtrip and tampered tags
 
 4. Anti-Replay Protection
-- [ ] Build sliding window using a 64-bit bitmap
-- [ ] Reject duplicate packets and expired counters
-- [ ] Accept out-of-order packets within the active window
-- [ ] Write unit tests for replay and reordering
+- [x] Build sliding window using a 64-bit bitmap
+- [x] Reject duplicate packets and expired counters
+- [x] Accept out-of-order packets within the active window
+- [x] Write unit tests for replay and reordering
 
 5. TUN Interface & OS Networking
-- [ ] Wrap `songgao/water` with a `sync.Pool` buffer
-- [ ] Configure IP address and MTU on `tun0`
-- [ ] Enable IP forwarding and NAT on server
-- [ ] Handle errors when opening the TUN interface
-- [ ] Write unit tests for netcfg builders and pool
+- [x] Wrap `songgao/water` with a `sync.Pool` buffer
+- [x] Configure IP address and MTU on `tun0`
+- [x] Enable IP forwarding and NAT on server
+- [x] Handle errors when opening the TUN interface
+- [x] Write unit tests for netcfg builders and pool
 
 6. UDP Transport & MVP Loop (1-to-1)
 - [ ] Create UDP sockets for client and server
