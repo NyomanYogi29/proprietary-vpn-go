@@ -1,7 +1,7 @@
 # Milestones
 
 1. Project Setup & Configuration
-- [ ] Organize Go project directories (`cmd/`, `internal/`)
+- [X] Organize Go project directories (`cmd/`, `internal/`)
 - [ ] Build CLI config parser for server and client
 - [ ] Validate subnet, port, and MTU parameters
 - [ ] Write unit tests for config parsing and validation

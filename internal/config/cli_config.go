@@ -8,7 +8,7 @@ import (
 	"net/netip"
 )
 
-type Config struct {
+type CLIConfig struct {
 	Mode       string
 	ListenAddr string
 	Endpoint   string
@@ -18,7 +18,7 @@ type Config struct {
 	PSK        string
 }
 
-func (c Config) Validate() error {
+func (c CLIConfig) Validate() error {
 	switch c.Mode {
 	case "server":
 		if c.ListenAddr == "" {
@@ -38,10 +38,10 @@ func (c Config) Validate() error {
 	return nil
 }
 
-func Parse(args []string) (Config, error) {
+func Parse(args []string) (CLIConfig, error) {
 	fs := flag.NewFlagSet("vpn", flag.ContinueOnError)
 
-	var cfg Config
+	var cfg CLIConfig
 	fs.StringVar(&cfg.Mode, "mode", "", "Mode: server or client?")
 	fs.StringVar(&cfg.ListenAddr, "listen", ":51820", "Server UDP listen address")
 	fs.StringVar(&cfg.Endpoint, "endpoint", "", "Client target server address")
@@ -51,11 +51,11 @@ func Parse(args []string) (Config, error) {
 	fs.StringVar(&cfg.PSK, "psk", "", "Pre-shared key (hex, 32 bytes)")
 
 	if err := fs.Parse(args); err != nil {
-		return Config{}, err
+		return CLIConfig{}, err
 	}
 
 	if err := cfg.Validate(); err != nil {
-		return Config{}, err
+		return CLIConfig{}, err
 	}
 
 	return cfg, nil
